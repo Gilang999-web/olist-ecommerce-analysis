@@ -1,0 +1,5 @@
+{
+    "python.defaultInterpreterPath": "c:\\Users\\Gilang Anugrah\\venv\\Scripts\\python.exe",
+    "jupyter.defaultKernel": "olist-venv",
+    "python.terminal.activateEnvironment": true
+}

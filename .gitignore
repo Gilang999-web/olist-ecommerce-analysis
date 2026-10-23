@@ -1,0 +1,22 @@
+# Raw Data (Besar & tidak perlu di-push ke GitHub)
+data/raw/
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# System & OS Files
+.DS_Store
+Thumbs.db
+*.tmp
