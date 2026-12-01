@@ -12,7 +12,7 @@
 -- 1.1 Tren Pendapatan Bulanan & Persentase Pertumbuhan (Month-over-Month / MoM Growth)
 WITH monthly_sales AS (
     SELECT 
-        o.order_purchase_year_month AS year_month,
+        o.order_purchase_year_month AS sales_month,
         COUNT(DISTINCT o.order_id) AS total_orders,
         ROUND(SUM(i.total_item_value), 2) AS total_revenue,
         ROUND(AVG(i.total_item_value), 2) AS avg_item_value,
@@ -23,20 +23,20 @@ WITH monthly_sales AS (
     GROUP BY o.order_purchase_year_month
 )
 SELECT 
-    year_month,
+    sales_month,
     total_orders,
     total_revenue,
     average_order_value,
     -- Menghitung revenue bulan sebelumnya menggunakan Window Function LAG
-    LAG(total_revenue, 1) OVER (ORDER BY year_month) AS prev_month_revenue,
+    LAG(total_revenue, 1) OVER (ORDER BY sales_month) AS prev_month_revenue,
     -- Menghitung MoM Growth %
     ROUND(
-        (total_revenue - LAG(total_revenue, 1) OVER (ORDER BY year_month)) 
-        / LAG(total_revenue, 1) OVER (ORDER BY year_month) * 100, 
+        (total_revenue - LAG(total_revenue, 1) OVER (ORDER BY sales_month)) 
+        / LAG(total_revenue, 1) OVER (ORDER BY sales_month) * 100, 
         2
     ) AS mom_revenue_growth_pct
 FROM monthly_sales
-ORDER BY year_month;
+ORDER BY sales_month;
 
 -- 1.2 Top 10 Kategori Produk dengan Omset Tertinggi
 SELECT 
@@ -94,7 +94,7 @@ GROUP BY
     CASE 
         WHEN o.delay_days <= 0 THEN 'Tepat Waktu / Lebih Cepat'
         WHEN o.delay_days > 0 AND o.delay_days <= 3 THEN 'Terlambat 1 - 3 Hari'
-        WHEN o.delay_days > 0 AND o.delay_days <= 7 THEN 'Terlambat 4 - 7 Hari'
+        WHEN o.delay_days > 3 AND o.delay_days <= 7 THEN 'Terlambat 4 - 7 Hari'
         ELSE 'Terlambat > 7 Hari (Kritis)'
     END
 ORDER BY avg_review_score DESC;
@@ -200,3 +200,4 @@ ORDER BY
         WHEN 'Luxury (>500)' THEN 4
     END,
     total_orders DESC;
+
